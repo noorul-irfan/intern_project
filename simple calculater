@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>calculater</title>
+    <style>
+        body{
+            background-color: black;
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            text-align: center;
+        }
+        header{
+            border: solid 2px ;
+            border-radius: 10px;
+            width: 330px;
+            height: 655px;
+            padding: 5px;
+        }
+        div{
+            width: 300px;
+            height: 310px;
+            display: flex;
+            flex-direction: row;
+            justify-content: space-around;
+        }
+        button{
+            width: 60px;
+            height: 50px;
+            margin: 10px 8px 5px;
+            font-size: xx-large;
+            background-color: rgb(63, 39, 39);
+            border: none;
+            border-radius: 8px;
+            color: paleturquoise;
+        }
+        container{
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: flex-end;
+            width: 295px;
+            height: 310px;
+            margin: 8px;
+        }
+        box{
+            
+            width: 280px;
+            margin-left: 4px;
+        }
+        .b{
+            color: orangered;
+        }
+        #cb{
+            margin: 1px;
+        }
+        .c{
+            display: flex;
+            flex-direction:row-reverse;
+            font-size: xx-large;
+        }
+    </style>
+</head>
+<body>
+    <header>
+
+        <container>
+            <box style="font-size: large;">calculation</box>
+            <box class="c" id="5" style="opacity: 30%;font-size: small;"></box>
+            <box class="c" id="4" style="opacity: 50%;font-size: medium"></box>
+            <box class="c" id="3" style="opacity: 60%;font-size: large;"></box>
+            <box class="c" id="2" style="opacity: 70%;font-size: x-large;" ></box>
+            <box class="c" id="1" ></box>
+        </container>
+        <div>
+            <box>
+                <button class="b" onclick="clr();">c</button>
+                <button onclick="apnt(7);">7</button>
+                <button onclick="apnt(4);">4</button>
+                <button onclick="apnt(1);">1</button>
+                <button></button>
+            </box>
+            
+            <box>
+                <button class="b" style="font-size: x-large;" onclick="rmv();">⌫</button>
+                <button onclick="apnt(8);">8</button>
+                <button onclick="apnt(5);">5</button>
+                <button onclick="apnt(2);">2</button>
+                <button onclick="apnt(0);">0</button>
+            </box> 
+
+            <box>
+                <button class="b" onclick="apnt('%');">%</button>
+                <button onclick="apnt(9);">9</button>
+                <button onclick="apnt(6);">6</button>
+                <button onclick="apnt(3);">3</button>
+                <button onclick="apnt('.');">.</button>
+
+            </box>
+
+            <box>
+                <button class="b" onclick="apnt('/');">÷</button>
+                <button class="b" onclick="apnt('*');">×</button>
+                <button class="b" onclick="apnt('-');">-</button>
+                <button class="b" onclick="apnt('+');">+</button>
+                <button class="b" onclick="cal()";>=</button>
+            </box>
+        
+        </div>
+    </header>
+        <script>
+            let a;
+            function apnt(a){
+                let k = document.getElementById('1').innerText.length;
+                if ( k >= 16 ){
+                    alert("Insufficent space do thish much first")
+                }
+                else{
+                let n = document.getElementById('1').append(a);
+                }
+            }
+            function cal(){
+                let b = document.getElementById('1').innerText;
+                let c = document.getElementById('2').innerText;
+                let d = document.getElementById('3').innerText;
+                let e = document.getElementById('4').innerText;
+                let result = eval(b);
+                document.getElementById('1').innerText= result;
+                document.getElementById('2').innerText = b;
+                document.getElementById('3').innerText = c;
+                document.getElementById('4').innerText = d;
+                document.getElementById('5').innerText = e;
+            }
+            function clr(){
+                document.getElementById('1').innerText="";
+            }
+            function rmv () {
+                let t = document.getElementById('1').innerText;
+                let r = t.slice(0,-1);
+                document.getElementById('1').innerText= r;
+            }
+        </script>
+    
+</body>
+</html>
